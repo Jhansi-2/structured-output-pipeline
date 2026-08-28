@@ -1,6 +1,7 @@
-google-genai
-pydantic
-python-dotenv
-streamlit
-pymupdf
-pytest
+google-genai==2.20.0
+pydantic==2.13.4
+email-validator==2.3.0
+python-dotenv==1.2.3
+streamlit==1.62.0
+pymupdf==1.28.2
+pytest==9.1.1

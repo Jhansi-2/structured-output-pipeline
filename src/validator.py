@@ -6,7 +6,7 @@ from src.schemas import ResumeData
 
 
 class ValidationResult:
-    """Stores validation results."""
+    """Represents either a successful validation or a failure."""
 
     def __init__(
         self,
@@ -21,7 +21,14 @@ class ValidationResult:
 
 def validate_resume(data: Dict[str, Any]) -> ValidationResult:
     """
-    Validate extracted resume data against the ResumeData schema.
+    Validate extracted data against the ResumeData schema.
+
+    Returns:
+        ValidationResult(valid=True, data=...)
+        on success.
+
+        ValidationResult(valid=False, errors=...)
+        on validation failure.
     """
 
     try:
@@ -33,7 +40,9 @@ def validate_resume(data: Dict[str, Any]) -> ValidationResult:
         )
 
     except ValidationError as exc:
+
         return ValidationResult(
             valid=False,
+            data=None,
             errors=exc.errors(),
         )

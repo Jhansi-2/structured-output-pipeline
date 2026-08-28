@@ -1,0 +1,21 @@
+[
+{
+"text": "John Smith | [john.smith@gmail.com](mailto:john.smith@gmail.com) | +91 9876543210\nSoftware Developer at Tech Solutions\n3 years experience\nSkills: Python, Java, SQL\nEducation: B.Tech Computer Science",
+"expected": {
+"name": "John Smith",
+"email": "john.smith@gmail.com",
+"phone": "+91 9876543210",
+"job_title": "Software Developer",
+"company": "Tech Solutions",
+"experience_years": 3,
+"skills": [
+"Python",
+"Java",
+"SQL"
+],
+"education": [
+"B.Tech Computer Science"
+]
+}
+}
+]

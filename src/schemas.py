@@ -1,46 +1,29 @@
-from typing import List, Optional
 from pydantic import BaseModel, EmailStr, Field
+from typing import Optional
 
 
 class ResumeData(BaseModel):
-    """Structured representation of resume information."""
+    """
+    Typed schema for structured resume extraction.
+    Every Gemini extraction must satisfy this schema.
+    """
 
-    name: str = Field(
-        description="Full name of the person"
-    )
+    name: Optional[str] = None
 
-    email: Optional[EmailStr] = Field(
-        default=None,
-        description="Email address"
-    )
+    email: Optional[EmailStr] = None
 
-    phone: Optional[str] = Field(
-        default=None,
-        description="Phone number"
-    )
+    phone: Optional[str] = None
 
-    job_title: Optional[str] = Field(
-        default=None,
-        description="Current or most recent job title"
-    )
+    job_title: Optional[str] = None
 
-    company: Optional[str] = Field(
-        default=None,
-        description="Current or most recent company"
-    )
+    company: Optional[str] = None
 
     experience_years: Optional[float] = Field(
         default=None,
         ge=0,
-        description="Total years of professional experience"
+        description="Years of professional experience; must be non-negative."
     )
 
-    skills: List[str] = Field(
-        default_factory=list,
-        description="Technical and professional skills"
-    )
+    skills: list[str] = Field(default_factory=list)
 
-    education: List[str] = Field(
-        default_factory=list,
-        description="Educational qualifications"
-    )
+    education: list[str] = Field(default_factory=list)

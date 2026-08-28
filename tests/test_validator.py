@@ -54,3 +54,29 @@ def test_negative_experience():
 
     assert result.valid is False
     assert len(result.errors) > 0
+
+
+def test_document_with_no_target_fields():
+    data = {
+        "name": None,
+        "email": None,
+        "phone": None,
+        "job_title": None,
+        "company": None,
+        "experience_years": None,
+        "skills": [],
+        "education": [],
+    }
+
+    result = validate_resume(data)
+
+    assert result.valid is True
+    assert result.data is not None
+    assert result.data.name is None
+    assert result.data.email is None
+    assert result.data.phone is None
+    assert result.data.job_title is None
+    assert result.data.company is None
+    assert result.data.experience_years is None
+    assert result.data.skills == []
+    assert result.data.education == []
